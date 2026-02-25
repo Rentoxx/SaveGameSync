@@ -209,11 +209,24 @@
                                            TextTrimming="CharacterEllipsis" Margin="0,0,0,10" />
                             </Grid>
 
+                            <!-- ⚠ Path warning (only visible when IsValidOnThisMachine = false) -->
+                            <Border Background="#3D1A1A"
+                                    CornerRadius="6"
+                                    Padding="12,8"
+                                    Margin="0,0,0,14"
+                                    Visibility="{Binding WarningVisibility}">
+                                <TextBlock Text="⚠ Lokaler Pfad nicht gefunden! Bitte Eintrag bearbeiten."
+                                           Foreground="#FF6B6B"
+                                           FontSize="12"
+                                           TextWrapping="Wrap" />
+                            </Border>
+
                             <!-- Action buttons -->
                             <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                                 <Button x:Name="BtnPlay"
                                         Content="SPIEL STARTEN"
                                         Style="{StaticResource AccentButton}"
+                                        IsEnabled="{Binding IsPlayable}"
                                         FontSize="14"
                                         Padding="24,10"
                                         Click="BtnPlay_Click" />
