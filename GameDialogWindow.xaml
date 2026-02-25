@@ -1,0 +1,120 @@
+<Window x:Class="SaveGameSync.GameDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Spiel hinzufügen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        SizeToContent="Height"
+        Width="520">
+
+    <Border Background="{StaticResource CardBgBrush}"
+            CornerRadius="12"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            Margin="8"
+            Padding="28,24,28,20">
+
+        <!-- Drop shadow effect -->
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="4"
+                              Opacity="0.5" Color="Black" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />  <!-- Title bar -->
+                <RowDefinition Height="Auto" />  <!-- Game name -->
+                <RowDefinition Height="Auto" />  <!-- Drive folder -->
+                <RowDefinition Height="Auto" />  <!-- Executable -->
+                <RowDefinition Height="Auto" />  <!-- Save path -->
+                <RowDefinition Height="Auto" />  <!-- Buttons -->
+            </Grid.RowDefinitions>
+
+            <!-- ── Title Bar ──────────────────────────────────────── -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,20" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <TextBlock Text="Spiel hinzufügen"
+                           x:Name="TitleText"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="{StaticResource TextBrush}" />
+                <Button DockPanel.Dock="Right" Content="&#xE8BB;"
+                        FontFamily="Segoe MDL2 Assets" FontSize="14"
+                        Style="{StaticResource GhostButton}"
+                        BorderThickness="0" Padding="6,4"
+                        HorizontalAlignment="Right"
+                        Click="BtnClose_Click" />
+            </DockPanel>
+
+            <!-- ── Spielname ──────────────────────────────────────── -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,14">
+                <TextBlock Text="Spielname" Foreground="{StaticResource SubTextBrush}"
+                           FontSize="12" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtGameName"
+                         Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+
+            <!-- ── Drive-Ordner ───────────────────────────────────── -->
+            <StackPanel Grid.Row="2" Margin="0,0,0,14">
+                <TextBlock Text="Drive-Ordnername" Foreground="{StaticResource SubTextBrush}"
+                           FontSize="12" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtDriveFolderName"
+                         Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+
+            <!-- ── Executable ─────────────────────────────────────── -->
+            <StackPanel Grid.Row="3" Margin="0,0,0,14">
+                <TextBlock Text="Executable (.exe)" Foreground="{StaticResource SubTextBrush}"
+                           FontSize="12" Margin="0,0,0,5" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtExecutablePath"
+                             Style="{StaticResource DarkTextBox}" />
+                    <Button Grid.Column="1" Content="Durchsuchen"
+                            Style="{StaticResource GhostButton}"
+                            Margin="8,0,0,0"
+                            Click="BtnBrowseExe_Click" />
+                </Grid>
+            </StackPanel>
+
+            <!-- ── Save-Pfad ──────────────────────────────────────── -->
+            <StackPanel Grid.Row="4" Margin="0,0,0,22">
+                <TextBlock Text="Save-Pfad" Foreground="{StaticResource SubTextBrush}"
+                           FontSize="12" Margin="0,0,0,5" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtLocalSavePath"
+                             Style="{StaticResource DarkTextBox}" />
+                    <Button Grid.Column="1" Content="Datei"
+                            Style="{StaticResource GhostButton}"
+                            Margin="8,0,0,0"
+                            Click="BtnBrowseSaveFile_Click" />
+                    <Button Grid.Column="2" Content="Ordner"
+                            Style="{StaticResource GhostButton}"
+                            Margin="6,0,0,0"
+                            Click="BtnBrowseSaveFolder_Click" />
+                </Grid>
+            </StackPanel>
+
+            <!-- ── Action Buttons ─────────────────────────────────── -->
+            <StackPanel Grid.Row="5" Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="Abbrechen"
+                        Style="{StaticResource GhostButton}"
+                        Margin="0,0,10,0"
+                        Click="BtnCancel_Click" />
+                <Button Content="Speichern"
+                        Style="{StaticResource AccentButton}"
+                        Click="BtnSave_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

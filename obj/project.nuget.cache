@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "97uKIJ6yT8A=",
+  "dgSpecHash": "FMWI3YKo2R8=",
   "success": true,
-  "projectFilePath": "c:\\myProgramms\\SaveGameSync\\SaveGameSync.csproj",
+  "projectFilePath": "C:\\myProgramms\\SaveGameSync\\SaveGameSync.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\thoma\\.nuget\\packages\\google.apis\\1.73.0\\google.apis.1.73.0.nupkg.sha512",
     "C:\\Users\\thoma\\.nuget\\packages\\google.apis.auth\\1.73.0\\google.apis.auth.1.73.0.nupkg.sha512",

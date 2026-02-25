@@ -30,7 +30,7 @@ public class GoogleDriveAuthManager
             [DriveService.ScopeConstants.DriveFile],
             user: "user",
             CancellationToken.None,
-            new FileDataStore(TokenStorePath, fullPath: false));
+            new FileDataStore(Path.Combine(AppContext.BaseDirectory, TokenStorePath), fullPath: true));
 
         var service = new DriveService(new BaseClientService.Initializer
         {
@@ -39,5 +39,12 @@ public class GoogleDriveAuthManager
         });
 
         return service;
+    }
+
+    public static void SignOut()
+    {
+        var tokenPath = Path.Combine(AppContext.BaseDirectory, TokenStorePath);
+        if (Directory.Exists(tokenPath))
+            Directory.Delete(tokenPath, recursive: true);
     }
 }

@@ -1,0 +1,193 @@
+<Application x:Class="SaveGameSync.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- ── Termius Color Palette ──────────────────────────────────── -->
+        <Color x:Key="BgColor">#181920</Color>
+        <Color x:Key="SidebarColor">#21232d</Color>
+        <Color x:Key="CardBgColor">#2a2c37</Color>
+        <Color x:Key="AccentColor">#E95420</Color>
+        <Color x:Key="TextColor">#FFFFFF</Color>
+        <Color x:Key="SubTextColor">#A0A0A0</Color>
+        <Color x:Key="HoverColor">#353745</Color>
+        <Color x:Key="BorderColor">#3a3c48</Color>
+        <Color x:Key="DangerColor">#C0392B</Color>
+        <Color x:Key="LogBgColor">#13141a</Color>
+        <Color x:Key="LogTextColor">#80FF80</Color>
+
+        <SolidColorBrush x:Key="BgBrush"       Color="{StaticResource BgColor}" />
+        <SolidColorBrush x:Key="SidebarBrush"   Color="{StaticResource SidebarColor}" />
+        <SolidColorBrush x:Key="CardBgBrush"    Color="{StaticResource CardBgColor}" />
+        <SolidColorBrush x:Key="AccentBrush"    Color="{StaticResource AccentColor}" />
+        <SolidColorBrush x:Key="TextBrush"      Color="{StaticResource TextColor}" />
+        <SolidColorBrush x:Key="SubTextBrush"   Color="{StaticResource SubTextColor}" />
+        <SolidColorBrush x:Key="HoverBrush"     Color="{StaticResource HoverColor}" />
+        <SolidColorBrush x:Key="BorderBrush"    Color="{StaticResource BorderColor}" />
+        <SolidColorBrush x:Key="DangerBrush"    Color="{StaticResource DangerColor}" />
+        <SolidColorBrush x:Key="LogBgBrush"     Color="{StaticResource LogBgColor}" />
+        <SolidColorBrush x:Key="LogTextBrush"   Color="{StaticResource LogTextColor}" />
+
+        <!-- ── Accent Button Style ───────────────────────────────────── -->
+        <Style x:Key="AccentButton" TargetType="Button">
+            <Setter Property="Background"  Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground"  Value="White" />
+            <Setter Property="FontWeight"  Value="SemiBold" />
+            <Setter Property="FontSize"    Value="13" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor"      Value="Hand" />
+            <Setter Property="Padding"     Value="16,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Ghost / Secondary Button Style ────────────────────────── -->
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Background"  Value="Transparent" />
+            <Setter Property="Foreground"  Value="{StaticResource SubTextBrush}" />
+            <Setter Property="FontSize"    Value="12" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="Cursor"      Value="Hand" />
+            <Setter Property="Padding"     Value="12,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background"
+                                        Value="{StaticResource HoverBrush}" />
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource TextBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Dark TextBox Style ────────────────────────────────────── -->
+        <Style x:Key="DarkTextBox" TargetType="TextBox">
+            <Setter Property="Background"     Value="{StaticResource BgBrush}" />
+            <Setter Property="Foreground"     Value="{StaticResource TextBrush}" />
+            <Setter Property="CaretBrush"     Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush"    Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding"        Value="8,6" />
+            <Setter Property="FontSize"       Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush"
+                                        Value="{StaticResource AccentBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Dark ScrollBar Style ──────────────────────────────────── -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width"      Value="8" />
+            <Setter Property="MinWidth"   Value="8" />
+            <Setter Property="Background" Value="{StaticResource BgBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource HoverBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="{StaticResource BgBrush}">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand"
+                                                  Background="Transparent"
+                                                  BorderThickness="0" Opacity="0" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="ThumbBd"
+                                                        Background="{StaticResource HoverBrush}"
+                                                        CornerRadius="4"
+                                                        Margin="1,2" />
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background"
+                                                                Value="{StaticResource SubTextBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background"
+                                                                Value="{StaticResource AccentBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand"
+                                                  Background="Transparent"
+                                                  BorderThickness="0" Opacity="0" />
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Dark Window Style ────────────────────────────────────── -->
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource BgBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+    </Application.Resources>
+</Application>

@@ -22,3 +22,5 @@ C:\myProgramms\SaveGameSync\obj\Debug\net9.0\refint\SaveGameSync.dll
 C:\myProgramms\SaveGameSync\obj\Debug\net9.0\SaveGameSync.pdb
 C:\myProgramms\SaveGameSync\obj\Debug\net9.0\SaveGameSync.genruntimeconfig.cache
 C:\myProgramms\SaveGameSync\obj\Debug\net9.0\ref\SaveGameSync.dll
+C:\myProgramms\SaveGameSync\obj\Debug\net9.0\SaveGameSync.sourcelink.json
+c:\myProgramms\SaveGameSync\bin\Debug\net9.0\credentials.json

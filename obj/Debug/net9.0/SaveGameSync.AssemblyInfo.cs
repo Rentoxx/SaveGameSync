@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SaveGameSync")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ac3dc9f3a1b789a1bed96ae866b329b660793edb")]
 [assembly: System.Reflection.AssemblyProductAttribute("SaveGameSync")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SaveGameSync")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

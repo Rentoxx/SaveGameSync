@@ -1,0 +1,14 @@
+[
+  {
+    "GameName": "isaac",
+    "LocalSavePath": "C:\\Users\\thoma\\Documents\\My Games\\Binding of Isaac Repentance\\persistentgamedata1.dat",
+    "DriveFolderName": "isaac",
+    "ExecutablePath": "C:\\myProgramms\\Isaac-Repentance\\isaac-ng.exe"
+  },
+  {
+    "GameName": "Factorio",
+    "LocalSavePath": "C:\\Users\\thoma\\AppData\\Roaming\\Factorio\\saves",
+    "DriveFolderName": "Factorio",
+    "ExecutablePath": "C:\\myProgramms\\Factorio\\bin\\x64\\factorio.exe"
+  }
+]
